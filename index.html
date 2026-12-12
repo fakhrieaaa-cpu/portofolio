@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Fakhri Erwin — Accounting & Finance Graduate</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .heading-gradient {
+      background: linear-gradient(180deg, #0f172a 0%, #334155 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 24s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    .timeline-scroll {
+      max-height: 360px;
+      overflow-y: auto;
+      padding-top: 12px;
+      padding-right: 16px;
+      padding-bottom: 20px;
+      scrollbar-width: thin;
+      scrollbar-color: #94a3b8 transparent;
+      scroll-padding-top: 12px;
+    }
+    .timeline-scroll:focus-visible { outline: 2px solid #64748b; outline-offset: 6px; border-radius: 16px; }
+    .timeline-scroll .timeline-item { opacity: .55; transform: none; }
+    .timeline-scroll .timeline-item.is-active,
+    .timeline-scroll .timeline-item:hover { opacity: 1; background: white; border-color: #94a3b8; box-shadow: 0 6px 18px rgb(15 23 42 / .07); transform: none; }
+    .timeline-item.is-active > span:first-child { background: #0f172a; color: white; border-color: #0f172a; box-shadow: 0 0 0 5px rgb(148 163 184 / .15); }
+    @media (prefers-reduced-motion: reduce) {
+      .timeline-scroll .timeline-item { transition: none; }
+    }
+
+    [hidden] { display: none !important; }
+    .portfolio-folders { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; margin: 0 auto 40px; padding-top: 16px; }
+    .portfolio-folder { position: relative; width: 260px; height: 205px; text-align: left; border-radius: 20px; isolation: isolate; }
+    .folder-back { position: absolute; inset: 22px 0 0; border-radius: 18px; background: #cbd5e1; border: 1px solid #94a3b8; }
+    .folder-back::before { content: ''; position: absolute; width: 48%; height: 25px; top: -20px; left: -1px; background: #cbd5e1; border: 1px solid #94a3b8; border-bottom: none; border-radius: 16px 20px 0 0; }
+    .folder-paper { position: absolute; inset: 30px 22px 18px; padding: 18px; background: white; border: 1px solid #e2e8f0; border-radius: 10px; transform: rotate(-5deg); transition: transform .25s; box-shadow: 0 3px 10px #0f172a15; }
+    .folder-paper span { font-size: 10px; font-weight: 800; letter-spacing: .08em; color: #64748b; }
+    .folder-paper i, .certificate-preview i { display: block; height: 5px; margin-top: 10px; border-radius: 5px; background: #e2e8f0; }
+    .folder-paper i:last-child { width: 60%; }
+    .folder-front { position: absolute; inset: 83px 0 0; padding: 22px; display: flex; align-items: flex-end; justify-content: space-between; border: 1px solid #cbd5e1; border-radius: 18px; background: linear-gradient(135deg,#f1f5f9ee,#e2e8f0fa); box-shadow: 0 12px 25px #0f172a0a; transition: background .25s, color .25s; }
+    .folder-front small { display: block; font-size: 11px; margin-bottom: 4px; opacity: .7; }
+    .folder-front strong { font-size: 21px; }
+    .folder-arrow { font-size: 22px; }
+
+    .portfolio-folder:hover .folder-paper, .portfolio-folder:focus-visible .folder-paper { transform: translateY(-12px) rotate(-7deg); }
+    .portfolio-folder:focus-visible, .carousel-arrow:focus-visible, .project-track:focus-visible { outline: 2px solid #64748b; outline-offset: 6px; }
+    .project-track { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #94a3b8 transparent; padding: 2px 2px 20px; }
+    .project-track > article { flex: 0 0 78%; min-width: 0; scroll-snap-align: start; }
+    .carousel-arrow { width: 42px; height: 42px; border-radius: 50%; border: 1px solid #cbd5e1; background: white; font-size: 20px; transition: background .2s; }
+    .carousel-arrow:hover:not(:disabled) { background: #0f172a; color: white; }
+    .carousel-arrow:disabled { opacity: .3; cursor: default; }
+    .certificate-empty { border: 1px dashed #cbd5e1; border-radius: 24px; background: white; padding: 48px 24px; text-align: center; }
+    .certificate-preview { width: 180px; margin: 0 auto 24px; padding: 18px 28px; border: 5px double #cbd5e1; border-radius: 8px; color: #94a3b8; }
+    .certificate-preview span { font-size: 30px; }
+    @media (max-width: 640px) {
+      .portfolio-folders { gap: 14px; }
+      .portfolio-folder { width: 50%; height: 165px; }
+      .folder-front { inset: 64px 0 0; padding: 14px; }
+      .folder-front strong { font-size: 16px; }
+      .folder-paper { inset: 24px 12px 16px; padding: 10px; }
+      .folder-paper span { font-size: 8px; }
+      .project-track > article { flex-basis: 94%; }
+    }
+    @media (prefers-reduced-motion: reduce) { .folder-paper, .folder-front { transition: none; } }
+
+    .portfolio-folders { padding-top: 16px; align-items: flex-end; }
+    .project-paper { position: absolute; left: 16px; width: calc(100% - 52px); height: 142px; padding: 12px 16px; background: #fff; border: 1px solid #dbe2ea; border-radius: 10px; box-shadow: 0 2px 5px rgb(15 23 42 / .03); text-align: left; transition: transform .25s, border-color .25s, background .25s; }
+    .project-paper small { display: none; font-size: 9px; font-weight: 600; letter-spacing: .04em; color: #94a3b8; margin-bottom: 5px; }
+    .project-paper strong { display: block; font-size: 10px; line-height: 1.4; font-weight: 800; letter-spacing: .08em; color: #64748b; }
+    .project-paper i { display: block; flex-shrink: 0; width: 100%; height: 5px; margin-top: 10px; border-radius: 5px; background: #e2e8f0; }
+    .project-paper i:last-of-type { width: 60%; }
+    .project-paper > span { display: none; position: absolute; right: 12px; top: 12px; font-size: 12px; color: #94a3b8; }
+    .project-paper { top: 16px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; border-color: #e2e8f0; box-shadow: 0 3px 10px #0f172a15; }
+    .project-paper.is-main { z-index: 2; background: white; transform: rotate(-5deg); }
+    .project-paper:not(.is-main) { z-index: 1; background: white; transform: translate(34px, 0); }
+    .project-paper:not(.is-main) strong { width: 100%; text-align: right; }
+    .project-paper:not(.is-main) i { align-self: flex-end; margin-top: 7px; }
+    .project-paper:not(.is-main):hover { background: white; transform: translate(40px, 0); }
+    .project-paper.is-main:hover, .project-paper.is-main:focus-visible { transform: translateY(-12px) rotate(-7deg); }
+    .project-paper:hover, .project-paper:focus-visible { border-color: #94a3b8; }
+    .project-paper:focus-visible, .project-folder > .folder-front:focus-visible { outline: 2px solid #64748b; outline-offset: 3px; }
+    .project-folder > .folder-front { width: 100%; z-index: 3; }
+    .project-folder > .folder-front strong { font-size: 18px; }
+    .folder-front[aria-pressed="true"], .portfolio-folder[aria-pressed="true"] .folder-front { border-color: #94a3b8; }
+
+    .folder-front { box-shadow: 0 5px 12px rgb(15 23 42 / .04); }
+    #panel-academic { scroll-margin-top: 120px; }
+    @media (max-width: 640px) {
+      .portfolio-folders { flex-direction: column; align-items: center; gap: 40px; }
+      .portfolio-folders .portfolio-folder { width: 260px; height: 205px; }
+      .portfolio-folders .folder-front { top: 83px; padding: 22px; }
+      .portfolio-folders .folder-paper { inset: 30px 22px 18px; padding: 18px; }
+    }
+    @media (max-width: 640px) { .project-paper strong { font-size: 8px; } }
+    @media (prefers-reduced-motion: reduce) { .project-paper { transition: none; } }
+    .timeline-scroll-shell { position: relative; }
+    .timeline-scroll-shell::before, .timeline-scroll-shell::after {
+      content: ''; position: absolute; left: 0; right: 0; height: 40px;
+      pointer-events: none; z-index: 5; opacity: 0; transition: opacity .2s;
+    }
+    .timeline-scroll-shell::before { top: 0; background: linear-gradient(to bottom, #f8fafc, rgba(248,250,252,0)); }
+    .timeline-scroll-shell::after { bottom: 0; background: linear-gradient(to top, #e2e8f0e6, #f8fafcb3 40%, rgba(248,250,252,0)); }
+    .timeline-scroll-shell.has-more-below::after, .timeline-scroll-shell.has-more-above::before { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { .timeline-scroll-shell::before, .timeline-scroll-shell::after { transition: none; } }
+    .timeline-scroll-shell .experience-scroll { scrollbar-width: thin; }
+    .timeline-scroll-shell::after { height: 90px; background: linear-gradient(to top, #f8fafc 3%, rgba(248,250,252,.8) 35%, rgba(248,250,252,0)); }
+    .timeline-scroll-shell::before { height: 48px; }
+    .experience-scroll .timeline-item { opacity: .45; }
+    .experience-scroll .timeline-item.is-active, .experience-scroll .timeline-item:hover { opacity: 1; }
+    .hero-portrait { position: relative; width: min(260px, 78vw); margin: 0 auto 20px; }
+    .hero-portrait::before { content: ''; position: absolute; inset: 24% 8% 8%; background: radial-gradient(ellipse, #cbd5e155, transparent 70%); filter: blur(18px); }
+    .hero-portrait img { position: relative; display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 12px rgb(15 23 42 / .08)); -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%); mask-image: linear-gradient(to bottom, black 82%, transparent 100%); }
+    @media (min-width: 640px) { .hero-portrait { width: 290px; } }
+    #tab-personal .folder-front strong { font-size: 18px; }
+    .portfolio-folders {
+      display: flex; flex-direction: row; flex-wrap: nowrap;
+      justify-content: flex-start; align-items: flex-end;
+      gap: 28px; max-width: 864px; overflow-x: auto;
+      padding: 30px 14px 20px; scroll-snap-type: x proximity;
+      scroll-padding-inline: 14px; scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+    .portfolio-folders .portfolio-folder {
+      flex: 0 0 260px; width: 260px; height: 205px;
+      scroll-snap-align: start;
+    }
+    .portfolio-folders:focus-visible { outline: 2px solid #64748b; outline-offset: 4px; border-radius: 16px; }
+    @media (max-width: 640px) { .portfolio-folders { gap: 20px; } }
+
+
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-slate-900 selection:text-white">
+
+  <!-- Floating Pill Navigation -->
+  <header class="sticky top-4 z-50 px-4 sm:px-6 lg:px-8">
+    <nav aria-label="Main navigation" class="mx-auto w-fit max-w-full rounded-3xl sm:rounded-full bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-sm p-2 flex flex-wrap items-center justify-center gap-2">
+      <div class="flex flex-wrap justify-center items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold text-slate-700">
+        <a href="#about" class="rounded-full border border-slate-200 bg-slate-100 px-3 sm:px-5 py-2.5 hover:bg-slate-900 hover:border-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2 transition-colors duration-200">About</a>
+        <a href="#experience" class="rounded-full border border-slate-200 bg-slate-100 px-3 sm:px-5 py-2.5 hover:bg-slate-900 hover:border-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2 transition-colors duration-200">Experience</a>
+        <a href="#projects" class="rounded-full border border-slate-200 bg-slate-100 px-3 sm:px-5 py-2.5 hover:bg-slate-900 hover:border-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2 transition-colors duration-200">Projects</a>
+        <a href="#skills" class="rounded-full border border-slate-200 bg-slate-100 px-3 sm:px-5 py-2.5 hover:bg-slate-900 hover:border-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2 transition-colors duration-200">Skills</a>
+      </div>
+
+      <a href="#contact" class="rounded-full border border-slate-900 bg-slate-900 text-white px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold whitespace-nowrap hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2 transition-colors inline-flex items-center gap-1.5">
+        Contact Me <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-14 pb-20 overflow-hidden">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 text-center">
+      <p class="font-sans text-2xl sm:text-3xl font-bold tracking-normal bg-gradient-to-b from-slate-800 to-slate-700 bg-clip-text text-transparent mb-5">Hi, I am</p>
+
+      <!-- Transparent portrait with a soft fade into the page -->
+      <div class="hero-portrait">
+        <img src="profile-cutout.png" alt="Muhammad Fakhri Erwin" width="1254" height="1254" fetchpriority="high" />
+      </div>
+
+      <!-- Main Heading -->
+      <h1 class="heading-gradient text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-wide [word-spacing:0.12em] leading-tight mb-10">
+        Muhammad Fakhri Erwin
+      </h1>
+
+      <!-- Accounting Tools & Skills Marquee -->
+      <div class="relative overflow-hidden py-4 mb-8 border-y border-slate-200">
+        <div class="animate-marquee flex items-center gap-10 text-slate-400 font-semibold text-xs sm:text-sm tracking-widest uppercase">
+          <span>Microsoft Excel</span>
+          <span>•</span>
+          <span>QuickBooks Online</span>
+          <span>•</span>
+          <span>ConnectWise</span>
+          <span>•</span>
+          <span>MeisterTask</span>
+          <span>•</span>
+          <span>Xero</span>
+          <span>•</span>
+          <span>Financial Analysis</span>
+          <span>•</span>
+          <span>Invoice Processing</span>
+          <span>•</span>
+          <span>Microsoft Excel</span>
+          <span>•</span>
+          <span>QuickBooks Online</span>
+          <span>•</span>
+          <span>ConnectWise</span>
+          <span>•</span>
+          <span>MeisterTask</span>
+          <span>•</span>
+          <span>Xero</span>
+          <span>•</span>
+          <span>Financial Analysis</span>
+          <span>•</span>
+          <span>Invoice Processing</span>
+          <span>•</span>
+        </div>
+      </div>
+
+      <!-- Social & Contact Bar -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-14">
+        <a href="https://www.linkedin.com/in/mfakhrie4/" target="_blank" rel="noopener noreferrer" class="rounded-full bg-white border border-slate-200 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-900 hover:text-white hover:scale-105 transition-all duration-200 shadow-sm">LinkedIn ↗</a>
+        <a href="mailto:Fakhrieaaa@gmail.com" class="rounded-full bg-white border border-slate-200 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-900 hover:text-white hover:scale-105 transition-all duration-200 shadow-sm">Fakhrieaaa@gmail.com</a>
+        <a href="tel:+61430037244" class="rounded-full bg-white border border-slate-200 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-900 hover:text-white hover:scale-105 transition-all duration-200 shadow-sm">+61 430 037 244</a>
+        <span class="rounded-full bg-white border border-slate-200 px-4 py-2 text-xs font-medium text-slate-700 shadow-sm">Preston, Victoria, Australia</span>
+      </div>
+
+      <!-- Value Proposition Block -->
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-400 leading-tight mb-5">
+          Delivering <span class="text-slate-900">financial precision</span> and <span class="text-slate-900">operational clarity</span>
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-8">
+          A recent Bachelor of Accounting graduate from Melbourne Polytechnic with practical experience across Australian and Indonesian business operations—combining cloud accounting proficiency in QuickBooks Online and Excel with disciplined financial recordkeeping.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#contact" class="rounded-full bg-slate-900 text-white px-7 py-3.5 text-sm font-semibold hover:bg-slate-800 transition-colors inline-flex items-center gap-2 shadow-sm">
+            Get in Touch <span>↗</span>
+          </a>
+
+          <!-- Live Availability Badge -->
+          <div class="rounded-full bg-white border border-slate-200 px-4 py-2.5 text-xs font-medium text-slate-700 inline-flex items-center gap-2 shadow-sm">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600"></span>
+            </span>
+            Open to Work
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- (01) About Me -->
+  <section id="about" class="py-20 bg-white border-y border-slate-200/70">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <p class="font-sans text-sm font-semibold tracking-normal text-slate-500 mb-6">(01) About Me</p>
+      <div class="rounded-2xl overflow-hidden mb-10 bg-slate-100 border border-slate-200 aspect-[21/9]">
+        <img
+          src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1400&q=80"
+          alt="Workspace"
+          class="w-full h-full object-cover grayscale"
+        />
+      </div>
+      <p class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 leading-snug max-w-4xl mb-6">
+        Precision in every ledger, accountability in every transaction, and clarity behind every financial report.
+      </p>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl mb-5">
+        I recently graduated from Melbourne Polytechnic with a Bachelor of Accounting with practical experience supporting accounting workflows, financial administration, and cross-functional business operations. Through my industry internship in Melbourne and prior part-time administrative role, I have built a strong foundation in end-to-end invoice verification, customer ledger management, and multi-platform data reconciliation.
+      </p>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl mb-8">
+        Driven by analytical rigor and attention to detail, I am eager to contribute to a forward-thinking finance or accounting team where I can support accurate reporting, streamline operational recordkeeping, and continue growing professionally within the industry.
+      </p>
+      <a id="view-cv" href="Muhammad_Fakhri_Erwin_CV.pdf" target="_blank" rel="noopener noreferrer" class="rounded-full bg-slate-900 text-white px-6 py-3 text-sm font-semibold hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2 inline-flex items-center gap-2">
+        View CV <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- (02) Education & Experience (2-Column Spotlight Timeline) -->
+  <section id="experience" class="py-20 bg-slate-50">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <p class="font-sans text-sm font-semibold tracking-normal text-slate-500 mb-2">(02) Background</p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-12">Education &amp; Experience</h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14">
+        <!-- Left Column: Education -->
+        <div>
+          <h3 class="text-xl font-bold text-slate-900 mb-8">Education</h3>
+          <div tabindex="0" role="region" aria-label="Education timeline, scroll to explore" class="timeline-scroll group/list relative pl-10 space-y-6 before:content-[''] before:absolute before:left-[15px] before:top-4 before:bottom-4 before:w-px before:bg-slate-300">
+            <!-- Edu 1 -->
+            <div class="timeline-item group/item relative rounded-2xl p-5 bg-white/80 border border-slate-200/80 transition-all duration-300 group-hover/list:opacity-45 hover:!opacity-100 hover:scale-[1.03] hover:bg-white hover:shadow-lg hover:border-slate-300 cursor-default">
+              <span class="absolute -left-[40px] top-6 flex h-8 w-8 items-center justify-center rounded-full bg-white border border-slate-300 text-xs font-bold text-slate-700 shadow-sm transition-all duration-300 group-hover/item:bg-slate-900 group-hover/item:text-white group-hover/item:border-slate-900 group-hover/item:scale-110 group-hover/item:shadow-[0_0_20px_rgba(15,23,42,0.28)]">
+                1
+              </span>
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                <div>
+                  <div class="flex items-center gap-2.5 mb-1">
+                    <img src="logos/melbourne-polytechnic.png" alt="Melbourne Polytechnic Logo" class="w-6 h-6 rounded-md object-contain bg-white border border-slate-200 p-0.5 shadow-xs" />
+                    <p class="text-sm font-semibold text-slate-600 group-hover/item:text-slate-800 transition-colors">Melbourne Polytechnic</p>
+                  </div>
+                  <h4 class="text-lg font-bold text-slate-900 mt-0.5">Bachelor of Accounting</h4>
+                </div>
+                <span class="rounded-full bg-slate-100 border border-slate-200 px-3 py-1 text-xs font-medium text-slate-600">
+                  2023 – 2026
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-3">
+                <span>Melbourne, Victoria, Australia</span>
+                <span>•</span>
+                <span class="rounded-md bg-slate-100 border border-slate-200 px-2 py-0.5 font-medium text-slate-700">Graduated</span>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Comprehensive academic grounding in financial reporting, double-entry bookkeeping, cost analysis, investment appraisal (NPV &amp; IRR), and Excel financial modeling, with cloud accounting exposure in Xero.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Experience -->
+        <div>
+          <h3 class="text-xl font-bold text-slate-900 mb-8">Experience</h3>
+          <div tabindex="0" role="region" aria-label="Experience timeline, scroll to explore" class="timeline-scroll group/list relative pl-10 space-y-6 before:content-[''] before:absolute before:left-[15px] before:top-4 before:bottom-4 before:w-px before:bg-slate-300">
+            <!-- Exp 1 -->
+            <div class="timeline-item group/item relative rounded-2xl p-5 bg-white/80 border border-slate-200/80 transition-all duration-300 group-hover/list:opacity-45 hover:!opacity-100 hover:scale-[1.03] hover:bg-white hover:shadow-lg hover:border-slate-300 cursor-default">
+              <span class="absolute -left-[40px] top-6 flex h-8 w-8 items-center justify-center rounded-full bg-white border border-slate-300 text-xs font-bold text-slate-700 shadow-sm transition-all duration-300 group-hover/item:bg-slate-900 group-hover/item:text-white group-hover/item:border-slate-900 group-hover/item:scale-110 group-hover/item:shadow-[0_0_20px_rgba(15,23,42,0.28)]">
+                1
+              </span>
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                <div>
+                  <div class="flex items-center gap-2.5 mb-1">
+                    <img src="logos/quickfuel.png" alt="QuickFuel Logo" class="w-6 h-6 rounded-md object-contain bg-white border border-slate-200 p-0.5 shadow-xs" />
+                    <p class="text-sm font-semibold text-slate-600 group-hover/item:text-slate-800 transition-colors">QuickFuel (Computer Vision)</p>
+                  </div>
+                  <h4 class="text-lg font-bold text-slate-900 mt-0.5">Accounting Intern</h4>
+                </div>
+                <span class="rounded-full bg-slate-100 border border-slate-200 px-3 py-1 text-xs font-medium text-slate-600">
+                  Feb 2026 – Jul 2026
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-3">
+                <span>Melbourne, Australia</span>
+                <span>•</span>
+                <span class="rounded-md bg-slate-100 border border-slate-200 px-2 py-0.5 font-medium text-slate-700">Internship</span>
+              </div>
+              <ul class="space-y-1.5 text-sm text-slate-600 list-disc list-inside">
+                <li>Supported day-to-day accounting operations and financial administration, ensuring accurate invoice verification and organized client records.</li>
+                <li>Maintained and updated customer billing profiles and financial master data within QuickBooks Online.</li>
+                <li>Checked invoices against delivery records to find and correct billing errors.</li>
+                <li>Reconciled hardware serial numbers and client account details across systems using ConnectWise.</li>
+              </ul>
+            </div>
+
+            <!-- Exp 2 -->
+            <div class="timeline-item group/item relative rounded-2xl p-5 bg-white/80 border border-slate-200/80 transition-all duration-300 group-hover/list:opacity-45 hover:!opacity-100 hover:scale-[1.03] hover:bg-white hover:shadow-lg hover:border-slate-300 cursor-default">
+              <span class="absolute -left-[40px] top-6 flex h-8 w-8 items-center justify-center rounded-full bg-white border border-slate-300 text-xs font-bold text-slate-700 shadow-sm transition-all duration-300 group-hover/item:bg-slate-900 group-hover/item:text-white group-hover/item:border-slate-900 group-hover/item:scale-110 group-hover/item:shadow-[0_0_20px_rgba(15,23,42,0.28)]">
+                2
+              </span>
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                <div>
+                  <div class="flex items-center gap-2.5 mb-1">
+                    <img src="logos/tunas.png" alt="PT Tunas Padu Mandiri Logo" class="w-6 h-6 rounded-md object-contain bg-white border border-slate-200 p-0.5 shadow-xs" />
+                    <p class="text-sm font-semibold text-slate-600 group-hover/item:text-slate-800 transition-colors">PT Tunas Padu Mandiri</p>
+                  </div>
+                  <h4 class="text-lg font-bold text-slate-900 mt-0.5">Administrative Assistant</h4>
+                </div>
+                <span class="rounded-full bg-slate-100 border border-slate-200 px-3 py-1 text-xs font-medium text-slate-600">
+                  Feb 2022 – Apr 2023
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-3">
+                <span>Indonesia</span>
+                <span>•</span>
+                <span class="rounded-md bg-slate-100 border border-slate-200 px-2 py-0.5 font-medium text-slate-700">Part-time</span>
+              </div>
+              <ul class="space-y-1.5 text-sm text-slate-600 list-disc list-inside">
+                <li>Handled daily paperwork, checked invoices, and filed documents.</li>
+                <li>Checked invoice details against payment terms, due dates, and delivery records.</li>
+                <li>Updated payment records and kept supporting documents organised.</li>
+                <li>Worked with the operations team to confirm deliveries and follow up on billing delays.</li>
+                <li>Kept accounting and administrative records up to date.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- (03) Portfolio -->
+  <section id="projects" class="py-24 bg-slate-50 scroll-mt-28">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <p class="font-sans text-sm font-semibold tracking-normal text-slate-500 mb-3">(03) Portfolio</p>
+        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 mb-4">Projects &amp; Certificates</h2>
+        <p class="text-sm text-slate-500">Explore a collection.</p>
+      </div>
+      <div class="portfolio-folders" role="group" tabindex="0" aria-label="Portfolio collections, scroll horizontally to explore">
+        <div class="portfolio-folder project-folder">
+          <span class="folder-back" aria-hidden="true"></span>
+          <button type="button" class="project-paper paper-one is-main" aria-pressed="true" data-project-index="0" aria-controls="panel-academic" aria-label="Open Financial Statements Preparation and Accounting Cycle">
+            <small>01 · SEP 2024</small><strong>Financial Statements<br>&amp; Accounting Cycle</strong><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="project-paper paper-two" aria-pressed="false" data-project-index="1" aria-controls="panel-academic" aria-label="Open Xero-Based Accounting and Reporting Project">
+            <small>02 · APR – MAY 2025</small><strong>Xero Accounting<br>&amp; Reporting</strong><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="folder-front" id="tab-academic" aria-pressed="true" aria-controls="panel-academic" data-portfolio="academic"><span><small>02 projects</small><strong>Academic Projects</strong></span><span class="folder-arrow" aria-hidden="true">↗</span></button>
+        </div>
+        <button type="button" class="portfolio-folder" id="tab-personal" aria-pressed="false" aria-controls="panel-personal" data-portfolio="personal">
+          <span class="folder-back" aria-hidden="true"></span>
+          <span class="folder-paper" aria-hidden="true"><span>PERSONAL PROJECTS</span><i></i><i></i><i></i></span>
+          <span class="folder-front"><span><small>Coming soon</small><strong>Personal Projects</strong></span><span class="folder-arrow" aria-hidden="true">↗</span></span>
+        </button>
+        <button type="button" class="portfolio-folder" id="tab-certificates" aria-pressed="false" aria-controls="panel-certificates" data-portfolio="certificates">
+          <span class="folder-back" aria-hidden="true"></span>
+          <span class="folder-paper" aria-hidden="true"><span>CERTIFICATES</span><i></i><i></i><i></i></span>
+          <span class="folder-front"><span><small>Coming soon</small><strong>Certificates</strong></span><span class="folder-arrow" aria-hidden="true">↗</span></span>
+        </button>
+      </div>
+      <div id="panel-academic" role="region" aria-labelledby="tab-academic">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <h3 class="text-2xl font-bold text-slate-900">Academic Projects</h3>
+          <div class="flex items-center gap-3">
+            <span id="project-position" class="text-xs font-semibold text-slate-500" aria-live="polite">1 / 2</span>
+            <button type="button" class="carousel-arrow" id="project-prev" aria-label="Previous project" aria-controls="project-track">←</button>
+            <button type="button" class="carousel-arrow" id="project-next" aria-label="Next project" aria-controls="project-track">→</button>
+          </div>
+        </div>
+        <div id="project-track" class="project-track" tabindex="0" aria-label="Academic projects, scroll horizontally">
+        <article class="flex flex-col rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+          <p class="font-mono text-xs font-semibold text-slate-500 mb-4">Sep 2024</p>
+          <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 mb-3">Financial Statements Preparation &amp; Accounting Cycle</h3>
+          <p class="text-sm text-slate-500 mb-5">Melbourne Polytechnic, Preston</p>
+          <div class="flex flex-wrap items-center gap-2 mb-6"><span class="text-xs font-bold text-slate-500">Tools</span><span class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700">Microsoft Excel</span><span class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700">Microsoft Word</span></div>
+          <div class="space-y-5 text-sm leading-relaxed text-slate-600 mb-6">
+            <div><h4 class="font-bold text-slate-900 mb-1">Objective</h4><p>To prepare financial statements for a simulated business using Microsoft Excel and analyse its financial performance based on provided accounting data.</p></div>
+            <div><h4 class="font-bold text-slate-900 mb-1">Duties</h4><p>Completed an accounting case study involving the preparation of adjusting journal entries, an adjusted trial balance, an income statement, a statement of changes in equity, and a classified balance sheet. Prepared closing journal entries and a written analysis of the company&#x27;s financial performance, inventory valuation methods, and the use of Excel as an internal control.</p></div>
+          </div>
+          <div class="mt-auto rounded-2xl border border-emerald-100 bg-emerald-50/70 p-5">
+            <h4 class="text-sm font-bold text-emerald-800 mb-2">Outcome</h4>
+            <p class="text-sm leading-relaxed text-slate-700">Prepared a set of financial statements and supporting accounting worksheets, along with a written report evaluating the company&#x27;s financial performance and accounting practices.</p>
+          </div>
+        </article>
+        <article class="flex flex-col rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+          <p class="font-mono text-xs font-semibold text-slate-500 mb-4">Apr 2025 – May 2025</p>
+          <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 mb-3">Xero-Based Accounting and Reporting Project</h3>
+          <p class="text-sm text-slate-500 mb-5">Melbourne Polytechnic, Preston</p>
+          <div class="flex flex-wrap items-center gap-2 mb-6"><span class="text-xs font-bold text-slate-500">Tools</span><span class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700">Xero</span><span class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700">Microsoft Word</span></div>
+          <div class="space-y-5 text-sm leading-relaxed text-slate-600 mb-6">
+            <div><h4 class="font-bold text-slate-900 mb-1">Objective</h4><p>To process business transactions using Xero accounting software and generate monthly financial reports for a start-up business based on provided transaction data.</p></div>
+            <div><h4 class="font-bold text-slate-900 mb-1">Duties</h4><p>Completed as an individual project. Entered monthly transactions into Xero, set up basic accounting records, and generated standard financial reports including Profit and Loss, Balance Sheet, Trial Balance, Aged Receivables, Aged Payables, and Inventory Summary. Prepared a written summary to accompany the reports.</p></div>
+          </div>
+          <div class="mt-auto rounded-2xl border border-emerald-100 bg-emerald-50/70 p-5">
+            <h4 class="text-sm font-bold text-emerald-800 mb-2">Outcome</h4>
+            <p class="text-sm leading-relaxed text-slate-700">Successfully produced a complete set of accounting reports for the reporting period in a professional format.</p>
+          </div>
+        </article>
+        </div>
+      </div>
+      <div id="panel-personal" role="region" aria-labelledby="tab-personal" hidden>
+        <h3 class="text-2xl font-bold text-slate-900 mb-6">Personal Projects</h3>
+        <div class="certificate-empty">
+          <div class="certificate-preview" aria-hidden="true"><span>↗</span><i></i><i></i><i></i></div>
+          <h4 class="text-xl font-bold text-slate-800 mb-2">Personal projects coming soon</h4>
+          <p class="text-sm text-slate-500">A space for independent stock analysis and financial research.</p>
+        </div>
+      </div>
+      <div id="panel-certificates" role="region" aria-labelledby="tab-certificates" hidden>
+        <h3 class="text-2xl font-bold text-slate-900 mb-6">Certificates</h3>
+        <div class="certificate-empty">
+          <div class="certificate-preview" aria-hidden="true"><span>✧</span><i></i><i></i><i></i></div>
+          <h4 class="text-xl font-bold text-slate-800 mb-2">Certificates coming soon</h4>
+          <p class="text-sm text-slate-500">This collection will be updated with certificates and credentials.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- (04) Skills & Software -->
+  <section id="skills" class="bg-white py-24 border-y border-slate-200/70">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <p class="font-sans text-sm font-semibold tracking-normal text-slate-500 mb-3">(04) Skills &amp; Software</p>
+        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 mb-4">Capabilities &amp; Tools</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-7 transition-all duration-300 hover:scale-[1.02] hover:bg-white hover:shadow-md hover:border-slate-300">
+          <span class="font-mono text-xs font-semibold text-emerald-700">ACCOUNTING &amp; FINANCE</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-2 mb-4">Core Skills</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-full bg-white border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-all duration-200 hover:scale-105 hover:border-slate-400 hover:text-slate-950 cursor-default">Financial Analysis</span>
+            <span class="rounded-full bg-white border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-all duration-200 hover:scale-105 hover:border-slate-400 hover:text-slate-950 cursor-default">Invoice Processing &amp; Verification</span>
+            <span class="rounded-full bg-white border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-all duration-200 hover:scale-105 hover:border-slate-400 hover:text-slate-950 cursor-default">Financial Recordkeeping</span>
+            <span class="rounded-full bg-white border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-all duration-200 hover:scale-105 hover:border-slate-400 hover:text-slate-950 cursor-default">Accounts Administration</span>
+            <span class="rounded-full bg-white border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-all duration-200 hover:scale-105 hover:border-slate-400 hover:text-slate-950 cursor-default">Basic Financial Reporting</span>
+            <span class="rounded-full bg-white border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-all duration-200 hover:scale-105 hover:border-slate-400 hover:text-slate-950 cursor-default">Investment Appraisal (NPV &amp; IRR)</span>
+            <span class="rounded-full bg-white border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-all duration-200 hover:scale-105 hover:border-slate-400 hover:text-slate-950 cursor-default">Cost Analysis</span>
+            <span class="rounded-full bg-white border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-all duration-200 hover:scale-105 hover:border-slate-400 hover:text-slate-950 cursor-default">Financial Ratio Analysis</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-7 transition-all duration-300 hover:scale-[1.02] hover:bg-white hover:shadow-md hover:border-slate-300">
+          <span class="font-mono text-xs font-semibold text-sky-700">SOFTWARE &amp; TOOLS</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-2 mb-4">Technical Stack</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-full bg-white border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-all duration-200 hover:scale-105 hover:border-slate-400 hover:text-slate-950 cursor-default">Microsoft Excel</span>
+            <span class="rounded-full bg-white border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-all duration-200 hover:scale-105 hover:border-slate-400 hover:text-slate-950 cursor-default">QuickBooks Online</span>
+            <span class="rounded-full bg-white border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-all duration-200 hover:scale-105 hover:border-slate-400 hover:text-slate-950 cursor-default">ConnectWise</span>
+            <span class="rounded-full bg-white border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-all duration-200 hover:scale-105 hover:border-slate-400 hover:text-slate-950 cursor-default">MeisterTask</span>
+            <span class="rounded-full bg-white border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-all duration-200 hover:scale-105 hover:border-slate-400 hover:text-slate-950 cursor-default">Xero</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA Banner -->
+  <section id="contact" class="py-24 bg-slate-50">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 mb-4">
+        Ready to add measurable value to your finance team
+      </h2>
+      <p class="text-slate-600 mb-8">Available for Graduate Accountant, Accounts Administration, and Finance Support opportunities across Melbourne and internationally.</p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button
+          onclick="navigator.clipboard.writeText('Fakhrieaaa@gmail.com'); this.innerText='Copied! ✓'; setTimeout(() => this.innerText='Fakhrieaaa@gmail.com 📋', 2000);"
+          class="rounded-full bg-slate-900 text-white px-6 py-3.5 text-sm font-semibold hover:bg-slate-800 transition-colors cursor-pointer shadow-sm"
+        >
+          Fakhrieaaa@gmail.com 📋
+        </button>
+        <a href="tel:+61430037244" class="rounded-full bg-white border border-slate-200 text-slate-900 px-6 py-3.5 text-sm font-medium hover:bg-slate-100 transition-colors shadow-sm">
+          📞 +61 430 037 244
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Professional Slate Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <p>© 2026 Muhammad Fakhri Erwin · Preston, Victoria, Australia</p>
+      <div class="flex gap-6">
+        <a href="https://www.linkedin.com/in/mfakhrie4/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a>
+        <a href="mailto:Fakhrieaaa@gmail.com" class="hover:text-white transition-colors">Email</a>
+        <a href="tel:+61430037244" class="hover:text-white transition-colors">+61 430 037 244</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.timeline-scroll').forEach(panel => {
+      const items = [...panel.querySelectorAll('.timeline-item')];
+      const isExperience = panel.getAttribute('aria-label').startsWith('Experience');
+      let scrollShell;
+      if (isExperience) {
+        scrollShell = document.createElement('div');
+        scrollShell.className = 'timeline-scroll-shell';
+        panel.classList.add('experience-scroll');
+        panel.before(scrollShell);
+        scrollShell.append(panel);
+      }
+      const update = () => {
+        const top = panel.getBoundingClientRect().top + 24;
+        const active = items.reduce((best, item) =>
+          Math.abs(item.getBoundingClientRect().top - top) < Math.abs(best.getBoundingClientRect().top - top) ? item : best, items[0]);
+        items.forEach(item => item.classList.toggle('is-active', item === active));
+        if (scrollShell) {
+          scrollShell.classList.toggle('has-more-below', panel.scrollHeight - panel.clientHeight - panel.scrollTop > 2);
+          scrollShell.classList.toggle('has-more-above', panel.scrollTop > 2);
+        }
+      };
+      function sizeExperiencePanel() {
+        if (!scrollShell || items.length < 2) return;
+        // Keep the next role's heading visible as a cue that the list continues.
+        const firstHeight = items[0].getBoundingClientRect().height;
+        panel.style.maxHeight = (firstHeight + 302) + 'px';
+        update();
+      }
+      if (scrollShell) {
+        new ResizeObserver(sizeExperiencePanel).observe(items[0]);
+        document.fonts.ready.then(sizeExperiencePanel);
+        sizeExperiencePanel();
+      }
+      panel.addEventListener('scroll', update, { passive: true });
+      new ResizeObserver(update).observe(panel);
+      window.addEventListener('load', update);
+      document.fonts.ready.then(update);
+      update();
+    });
+  </script>
+  <script>
+    const collectionTabs = [...document.querySelectorAll('[data-portfolio]')];
+    function selectCollection(tab) {
+      collectionTabs.forEach(item => {
+        const active = item === tab;
+        item.setAttribute('aria-pressed', active);
+        item.tabIndex = 0;
+        document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
+      });
+      updateProjectControls();
+    }
+    collectionTabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectCollection(tab));
+      tab.addEventListener('keydown', event => {
+        let next;
+        if (event.key === 'ArrowRight') next = collectionTabs[(index + 1) % collectionTabs.length];
+        if (event.key === 'ArrowLeft') next = collectionTabs[(index - 1 + collectionTabs.length) % collectionTabs.length];
+        if (event.key === 'Home') next = collectionTabs[0];
+        if (event.key === 'End') next = collectionTabs[collectionTabs.length - 1];
+        if (next) { event.preventDefault(); selectCollection(next); next.focus(); }
+      });
+    });
+    const projectTrack = document.getElementById('project-track');
+    const previousProject = document.getElementById('project-prev');
+    const nextProject = document.getElementById('project-next');
+    function updateProjectControls() {
+      const max = projectTrack.scrollWidth - projectTrack.clientWidth;
+      previousProject.disabled = projectTrack.scrollLeft <= 2;
+      nextProject.disabled = projectTrack.scrollLeft >= max - 2;
+      document.getElementById('project-position').textContent = (projectTrack.scrollLeft > max / 2 ? '2' : '1') + ' / 2';
+      setMainPaper(projectTrack.scrollLeft > max / 2 ? 1 : 0);
+    }
+    function moveProject(direction) {
+      projectTrack.scrollBy({ left: direction * (projectTrack.firstElementChild.offsetWidth + 24), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    }
+    const projectPapers = [...document.querySelectorAll('[data-project-index]')];
+    function setMainPaper(index) {
+      projectPapers.forEach((paper, i) => {
+        paper.classList.toggle('is-main', i === index);
+        paper.setAttribute('aria-pressed', String(i === index));
+      });
+    }
+    projectPapers.forEach(paper => {
+      paper.addEventListener('click', () => {
+        const index = Number(paper.dataset.projectIndex);
+        const alreadyMain = paper.classList.contains('is-main');
+        selectCollection(document.getElementById('tab-academic'));
+        setMainPaper(index);
+        const card = projectTrack.children[index];
+        const left = card.getBoundingClientRect().left - projectTrack.getBoundingClientRect().left + projectTrack.scrollLeft - 2;
+        projectTrack.scrollTo({ left, behavior: 'instant' });
+        updateProjectControls();
+        if (alreadyMain) {
+          card.tabIndex = -1;
+          card.focus({ preventScroll: true });
+          document.getElementById('panel-academic').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+        }
+      });
+    });
+    previousProject.addEventListener('click', () => moveProject(-1));
+    nextProject.addEventListener('click', () => moveProject(1));
+    projectTrack.addEventListener('scroll', updateProjectControls, { passive: true });
+    window.addEventListener('resize', updateProjectControls);
+    updateProjectControls();
+  </script>
+</body>
+</html>
