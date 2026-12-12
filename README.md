@@ -30,7 +30,7 @@ Panduan resmi: https://docs.github.com/en/pages/getting-started-with-github-page
 ## Mengedit
 
 - index.html: konten, styling, dan interaksi.
-- profile-cutout.png: foto profil transparan.
+- profile-professional.jpg: foto profil terbaru.
 - Muhammad_Fakhri_Erwin_CV.pdf: CV yang terbuka di tab baru.
 - logos/: logo institusi/perusahaan.
 - Personal Projects dan Certificates masih Coming soon.

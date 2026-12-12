@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="theme-color" content="#f8fafc" />
   <title>Muhammad Fakhri Erwin — Accounting & Finance Graduate</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,6 +15,7 @@
   />
   <script>
     tailwind.config = {
+      darkMode: "class",
       theme: {
         extend: {
           fontFamily: {
@@ -24,6 +27,8 @@
     };
   </script>
   <style>
+    :root { color-scheme: only light; background: #f8fafc; }
+    body { background-color: #f8fafc; color: #0f172a; }
     .heading-gradient {
       background: linear-gradient(180deg, #0f172a 0%, #334155 100%);
       -webkit-background-clip: text;
@@ -142,7 +147,7 @@
     .experience-scroll .timeline-item.is-active, .experience-scroll .timeline-item:hover { opacity: 1; }
     .hero-portrait { position: relative; width: min(260px, 78vw); margin: 0 auto 20px; }
     .hero-portrait::before { content: ''; position: absolute; inset: 24% 8% 8%; background: radial-gradient(ellipse, #cbd5e155, transparent 70%); filter: blur(18px); }
-    .hero-portrait img { position: relative; display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 12px rgb(15 23 42 / .08)); -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%); mask-image: linear-gradient(to bottom, black 82%, transparent 100%); }
+    .hero-portrait img { position: relative; display: block; width: 100%; height: auto; max-height: 340px; object-fit: contain; mix-blend-mode: multiply; filter: drop-shadow(0 8px 12px rgb(15 23 42 / .08)); -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%); mask-image: linear-gradient(to bottom, black 82%, transparent 100%); }
     @media (min-width: 640px) { .hero-portrait { width: 290px; } }
     #tab-personal .folder-front strong { font-size: 18px; }
     .portfolio-folders {
@@ -186,9 +191,9 @@
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 text-center">
       <p class="font-sans text-2xl sm:text-3xl font-bold tracking-normal bg-gradient-to-b from-slate-800 to-slate-700 bg-clip-text text-transparent mb-5">Hi, I am</p>
 
-      <!-- Transparent portrait with a soft fade into the page -->
+      <!-- Professional portrait with a soft fade into the page -->
       <div class="hero-portrait">
-        <img src="profile-cutout.png" alt="Muhammad Fakhri Erwin" width="1254" height="1254" fetchpriority="high" />
+        <img src="profile-professional.jpg" alt="Muhammad Fakhri Erwin" width="864" height="1296" fetchpriority="high" />
       </div>
 
       <!-- Main Heading -->
@@ -551,13 +556,13 @@
   </section>
 
   <!-- Professional Slate Footer -->
-  <footer class="bg-slate-900 text-slate-400 py-14">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+  <footer class="bg-white border-t border-slate-200 text-slate-600 py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
       <p>© 2026 Muhammad Fakhri Erwin · Preston, Victoria, Australia</p>
       <div class="flex gap-6">
-        <a href="https://www.linkedin.com/in/mfakhrie4/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a>
-        <a href="mailto:Fakhrieaaa@gmail.com" class="hover:text-white transition-colors">Email</a>
-        <a href="tel:+61430037244" class="hover:text-white transition-colors">+61 430 037 244</a>
+        <a href="https://www.linkedin.com/in/mfakhrie4/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 transition-colors">LinkedIn</a>
+        <a href="mailto:Fakhrieaaa@gmail.com" class="hover:text-slate-900 transition-colors">Email</a>
+        <a href="tel:+61430037244" class="hover:text-slate-900 transition-colors">+61 430 037 244</a>
       </div>
     </div>
   </footer>
