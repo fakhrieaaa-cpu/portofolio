@@ -165,6 +165,21 @@
     @media (max-width: 640px) { .portfolio-folders { gap: 20px; } }
 
 
+    /* Full, static timelines for phones and touch-first foldables. */
+    @media (max-width: 1023px), (hover: none), (pointer: coarse) {
+      #experience .timeline-scroll { max-height: none !important; height: auto !important; overflow: visible !important; }
+      #experience .timeline-scroll-shell::before, #experience .timeline-scroll-shell::after { display: none !important; }
+      #experience .timeline-item, #experience .timeline-item:hover, #experience .timeline-item.is-active {
+        opacity: 1 !important; filter: none !important; transform: none !important;
+        background: white !important; border-color: #e2e8f0 !important; box-shadow: none !important; transition: none !important;
+      }
+      #experience .timeline-item > span:first-child {
+        background: white !important; color: #334155 !important; border-color: #cbd5e1 !important;
+        transform: none !important; box-shadow: none !important; transition: none !important;
+      }
+      #experience .timeline-item p { transition: none !important; }
+      #experience .timeline-item p.text-slate-600 { color: #475569 !important; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-slate-900 selection:text-white">
@@ -576,7 +591,9 @@
   </footer>
 
   <script>
+    const staticTimeline = window.matchMedia('(max-width: 1023px), (hover: none), (pointer: coarse)');
     document.querySelectorAll('.timeline-scroll').forEach(panel => {
+      const desktopLabel = panel.getAttribute('aria-label');
       const items = [...panel.querySelectorAll('.timeline-item')];
       const isExperience = panel.getAttribute('aria-label').startsWith('Experience');
       let scrollShell;
@@ -588,6 +605,13 @@
         scrollShell.append(panel);
       }
       const update = () => {
+        panel.tabIndex = staticTimeline.matches ? -1 : 0;
+        panel.setAttribute('aria-label', staticTimeline.matches ? desktopLabel.replace(', scroll to explore', '') : desktopLabel);
+        if (staticTimeline.matches) {
+          items.forEach(item => item.classList.remove('is-active'));
+          if (scrollShell) scrollShell.classList.remove('has-more-below', 'has-more-above');
+          return;
+        }
         const top = panel.getBoundingClientRect().top + 24;
         const active = items.reduce((best, item) =>
           Math.abs(item.getBoundingClientRect().top - top) < Math.abs(best.getBoundingClientRect().top - top) ? item : best, items[0]);
@@ -598,6 +622,7 @@
         }
       };
       function sizeExperiencePanel() {
+        if (staticTimeline.matches) { panel.style.removeProperty('max-height'); update(); return; }
         if (!scrollShell || items.length < 2) return;
         // Keep the next role's heading visible as a cue that the list continues.
         const firstHeight = items[0].getBoundingClientRect().height;
@@ -609,6 +634,11 @@
         document.fonts.ready.then(sizeExperiencePanel);
         sizeExperiencePanel();
       }
+      staticTimeline.addEventListener('change', () => {
+        panel.scrollTop = 0;
+        sizeExperiencePanel();
+        update();
+      });
       panel.addEventListener('scroll', update, { passive: true });
       new ResizeObserver(update).observe(panel);
       window.addEventListener('load', update);
