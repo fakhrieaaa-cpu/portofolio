@@ -33,11 +33,11 @@ Panduan resmi: https://docs.github.com/en/pages/getting-started-with-github-page
 - profile-professional-cutout.png: foto profil transparan terbaru.
 - Muhammad_Fakhri_Erwin_CV.pdf: CV yang terbuka di tab baru.
 - logos/: logo institusi/perusahaan.
-- Personal Projects berisi ANTM Equity Research; dokumen tersedia di projects/ANTM-Equity-Research.docx. Certificates berisi sertifikat kursus Excel dari Udemy.
+- Personal Projects berisi ANTM Company Analysis; laporan dapat dibaca di projects/antm-equity-research.html. Certificates berisi sertifikat kursus Excel dari Udemy.
 - certificates/: PDF asli dan gambar pratinjau sertifikat.
 
 ## Dependensi eksternal
 
 Menggunakan Tailwind CDN, Google Fonts, dan satu gambar Unsplash. Koneksi internet diperlukan. Tidak membutuhkan npm install.
 
-ANTM research can be read directly at `projects/antm-equity-research.html`, with Previous/Next pagination, enlarged viewing, and watermarked report images. Report images are in `projects/antm/`.
+ANTM company analysis can be read directly at `projects/antm-equity-research.html`, with Previous/Next pagination, enlarged viewing, and watermarked report images. Report images are in `projects/antm/`.
