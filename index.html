@@ -122,7 +122,7 @@
     .folder-front[aria-pressed="true"], .portfolio-folder[aria-pressed="true"] .folder-front { border-color: #94a3b8; }
 
     .folder-front { box-shadow: 0 5px 12px rgb(15 23 42 / .04); }
-    #panel-academic { scroll-margin-top: 120px; }
+    #panel-academic, #panel-certificates { scroll-margin-top: 120px; }
     @media (max-width: 640px) {
       .portfolio-folders { flex-direction: column; align-items: center; gap: 40px; }
       .portfolio-folders .portfolio-folder { width: 260px; height: 205px; }
@@ -444,11 +444,16 @@
           <span class="folder-paper" aria-hidden="true"><span>ANTM COMPANY ANALYSIS</span><i></i><i></i><i></i></span>
           <span class="folder-front"><span><small>01 project</small><strong>Personal Projects</strong></span><span class="folder-arrow" aria-hidden="true">↗</span></span>
         </button>
-        <button type="button" class="portfolio-folder" id="tab-certificates" aria-pressed="false" aria-controls="panel-certificates" data-portfolio="certificates">
+        <div class="portfolio-folder project-folder">
           <span class="folder-back" aria-hidden="true"></span>
-          <span class="folder-paper" aria-hidden="true"><span>EXCEL &amp; QUICKBOOKS</span><i></i><i></i><i></i></span>
-          <span class="folder-front"><span><small>02 certificates</small><strong>Certificates</strong></span><span class="folder-arrow" aria-hidden="true">↗</span></span>
-        </button>
+          <button type="button" class="project-paper paper-one is-main" aria-pressed="true" data-certificate-index="0" aria-controls="panel-certificates" aria-label="Open Mastering QuickBooks Online certificate">
+            <small>01 · DEC 2026</small><strong>Mastering QuickBooks<br>Online</strong><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="project-paper paper-two" aria-pressed="false" data-certificate-index="1" aria-controls="panel-certificates" aria-label="Open Microsoft Excel certificate">
+            <small>02 · DEC 2026</small><strong>Microsoft Excel<br>Beginner to Advanced</strong><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="folder-front" id="tab-certificates" aria-pressed="false" aria-controls="panel-certificates" data-portfolio="certificates"><span><small>02 certificates</small><strong>Certificates</strong></span><span class="folder-arrow" aria-hidden="true">↗</span></button>
+        </div>
       </div>
       <div id="panel-academic" role="region" aria-labelledby="tab-academic">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
@@ -504,8 +509,16 @@
         </article>
       </div>
       <div id="panel-certificates" role="region" aria-labelledby="tab-certificates" hidden>
-        <h3 class="text-2xl font-bold text-slate-900 mb-6">Certificates</h3>
-        <article class="grid md:grid-cols-2 gap-6 sm:gap-8 items-center rounded-3xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <h3 class="text-2xl font-bold text-slate-900">Certificates</h3>
+          <div class="flex items-center gap-3">
+            <span id="certificate-position" class="text-xs font-semibold text-slate-500" aria-live="polite">1 / 2</span>
+            <button type="button" class="carousel-arrow" id="certificate-prev" aria-label="Previous certificate" aria-controls="certificate-track">←</button>
+            <button type="button" class="carousel-arrow" id="certificate-next" aria-label="Next certificate" aria-controls="certificate-track">→</button>
+          </div>
+        </div>
+        <div id="certificate-track" class="project-track" tabindex="0" aria-label="Certificates, scroll horizontally">
+        <article class="grid md:grid-cols-2 gap-6 sm:gap-8 items-center rounded-3xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm">
           <a href="certificates/udemy-quickbooks-fakhri.pdf" target="_blank" rel="noopener noreferrer" class="block rounded-xl overflow-hidden border border-slate-200 hover:shadow-md transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500" aria-label="Open QuickBooks Online certificate PDF in a new tab">
             <img src="certificates/udemy-quickbooks-preview.png" alt="Udemy certificate of completion for Mastering QuickBooks Online" width="1200" height="893" loading="lazy" class="w-full h-auto" />
           </a>
@@ -533,6 +546,7 @@
             <a href="certificates/udemy-excel-fakhri.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-slate-900 text-white px-5 py-2.5 text-sm font-semibold hover:bg-slate-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2">View Certificate <span aria-hidden="true">↗</span></a>
           </div>
         </article>
+        </div>
       </div>
     </div>
   </section>
@@ -664,6 +678,7 @@
         document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
       });
       updateProjectControls();
+      updateCertificateControls();
     }
     collectionTabs.forEach((tab, index) => {
       tab.addEventListener('click', () => selectCollection(tab));
@@ -718,6 +733,48 @@
     projectTrack.addEventListener('scroll', updateProjectControls, { passive: true });
     window.addEventListener('resize', updateProjectControls);
     updateProjectControls();
+    const certificateTrack = document.getElementById('certificate-track');
+    const previousCertificate = document.getElementById('certificate-prev');
+    const nextCertificate = document.getElementById('certificate-next');
+    function updateCertificateControls() {
+      const max = certificateTrack.scrollWidth - certificateTrack.clientWidth;
+      previousCertificate.disabled = certificateTrack.scrollLeft <= 2;
+      nextCertificate.disabled = certificateTrack.scrollLeft >= max - 2;
+      document.getElementById('certificate-position').textContent = (certificateTrack.scrollLeft > max / 2 ? '2' : '1') + ' / 2';
+      setMainCertificatePaper(certificateTrack.scrollLeft > max / 2 ? 1 : 0);
+    }
+    function moveCertificate(direction) {
+      certificateTrack.scrollBy({ left: direction * (certificateTrack.firstElementChild.offsetWidth + 24), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    }
+    const certificatePapers = [...document.querySelectorAll('[data-certificate-index]')];
+    function setMainCertificatePaper(index) {
+      certificatePapers.forEach((paper, i) => {
+        paper.classList.toggle('is-main', i === index);
+        paper.setAttribute('aria-pressed', String(i === index));
+      });
+    }
+    certificatePapers.forEach(paper => {
+      paper.addEventListener('click', () => {
+        const index = Number(paper.dataset.certificateIndex);
+        const alreadyMain = paper.classList.contains('is-main');
+        selectCollection(document.getElementById('tab-certificates'));
+        setMainCertificatePaper(index);
+        const card = certificateTrack.children[index];
+        const left = card.getBoundingClientRect().left - certificateTrack.getBoundingClientRect().left + certificateTrack.scrollLeft - 2;
+        certificateTrack.scrollTo({ left, behavior: 'instant' });
+        updateCertificateControls();
+        if (alreadyMain) {
+          card.tabIndex = -1;
+          card.focus({ preventScroll: true });
+          document.getElementById('panel-certificates').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+        }
+      });
+    });
+    previousCertificate.addEventListener('click', () => moveCertificate(-1));
+    nextCertificate.addEventListener('click', () => moveCertificate(1));
+    certificateTrack.addEventListener('scroll', updateCertificateControls, { passive: true });
+    window.addEventListener('resize', updateCertificateControls);
+    updateCertificateControls();
   </script>
 </body>
 </html>
