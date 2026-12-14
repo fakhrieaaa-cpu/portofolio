@@ -33,7 +33,7 @@ Panduan resmi: https://docs.github.com/en/pages/getting-started-with-github-page
 - profile-professional-cutout.png: foto profil transparan terbaru.
 - Muhammad_Fakhri_Erwin_CV.pdf: CV yang terbuka di tab baru.
 - logos/: logo institusi/perusahaan.
-- Personal Projects berisi ANTM Company Analysis; laporan dapat dibaca di projects/antm-equity-research.html. Certificates berisi sertifikat kursus Excel dari Udemy.
+- Personal Projects berisi ANTM Company Analysis; laporan dapat dibaca di projects/antm-equity-research.html. Certificates berisi sertifikat kursus Microsoft Excel dan Mastering QuickBooks Online dari Udemy.
 - certificates/: PDF asli dan gambar pratinjau sertifikat.
 
 ## Dependensi eksternal
