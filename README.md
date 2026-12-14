@@ -39,3 +39,5 @@ Panduan resmi: https://docs.github.com/en/pages/getting-started-with-github-page
 ## Dependensi eksternal
 
 Menggunakan Tailwind CDN, Google Fonts, dan satu gambar Unsplash. Koneksi internet diperlukan. Tidak membutuhkan npm install.
+
+ANTM research can be read directly at `projects/antm-equity-research.html`, with section navigation, enlarged viewing, and an accessible text version for each page. Report images are in `projects/antm/`.
