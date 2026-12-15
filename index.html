@@ -41,10 +41,22 @@
     .animate-marquee {
       display: flex;
       width: max-content;
-      animation: marquee 24s linear infinite;
+      animation: marquee 40s linear infinite;
     }
-    .animate-marquee:hover {
-      animation-play-state: paused;
+    .animate-marquee ul { display: flex; align-items: center; }
+    .animate-marquee li { display: flex; align-items: center; }
+    .animate-marquee li::after {
+      content: "";
+      width: .3em; height: .3em; margin: 0 2.5rem;
+      border-radius: 50%; background: currentColor;
+    }
+    @media (hover: hover) {
+      .animate-marquee:hover { animation-play-state: paused; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-marquee { width: 100%; animation: none; }
+      .animate-marquee ul { flex-wrap: wrap; justify-content: center; gap: .75rem 2rem; }
+      .animate-marquee [aria-hidden="true"], .animate-marquee li::after { display: none; }
     }
 
     .timeline-scroll {
@@ -217,35 +229,18 @@
 
       <!-- Accounting Tools & Skills Marquee -->
       <div class="relative overflow-hidden py-4 mb-8 border-y border-slate-200">
-        <div class="animate-marquee flex items-center gap-10 text-slate-400 font-semibold text-xs sm:text-sm tracking-widest uppercase">
-          <span>Microsoft Excel</span>
-          <span>•</span>
-          <span>QuickBooks Online</span>
-          <span>•</span>
-          <span>ConnectWise</span>
-          <span>•</span>
-          <span>MeisterTask</span>
-          <span>•</span>
-          <span>Xero</span>
-          <span>•</span>
-          <span>Financial Analysis</span>
-          <span>•</span>
-          <span>Invoice Processing</span>
-          <span>•</span>
-          <span>Microsoft Excel</span>
-          <span>•</span>
-          <span>QuickBooks Online</span>
-          <span>•</span>
-          <span>ConnectWise</span>
-          <span>•</span>
-          <span>MeisterTask</span>
-          <span>•</span>
-          <span>Xero</span>
-          <span>•</span>
-          <span>Financial Analysis</span>
-          <span>•</span>
-          <span>Invoice Processing</span>
-          <span>•</span>
+        <div class="animate-marquee text-slate-400 font-semibold text-xs sm:text-sm tracking-widest uppercase">
+          <ul aria-label="Featured skills and software">
+            <li>Financial Statement Analysis</li>
+            <li>Microsoft Excel</li>
+            <li>Invoice Processing &amp; Verification</li>
+            <li>QuickBooks Online</li>
+            <li>Journal Entries</li>
+            <li>Financial Ratio Analysis</li>
+            <li>Xero</li>
+            <li>Double-Entry Bookkeeping</li>
+            <li>Financial Statement Preparation</li>
+          </ul>
         </div>
       </div>
 
@@ -619,6 +614,12 @@
   </footer>
 
   <script>
+    // Repeat one full list for the seamless loop without repeating it for screen readers.
+    const marquee = document.querySelector('.animate-marquee');
+    const repeatedSkills = marquee.firstElementChild.cloneNode(true);
+    repeatedSkills.setAttribute('aria-hidden', 'true');
+    marquee.append(repeatedSkills);
+
     const staticTimeline = window.matchMedia('(max-width: 1023px), (hover: none), (pointer: coarse)');
     document.querySelectorAll('.timeline-scroll').forEach(panel => {
       const desktopLabel = panel.getAttribute('aria-label');
