@@ -13,13 +13,15 @@
     :root {
       color-scheme: only light;
       font: 600 14px/1.5 "Plus Jakarta Sans", Arial, sans-serif;
-      --ink: #172944;
-      --navy: #163562;
-      --muted: #526783;
-      --hairline: #d7e1ec;
-      --paper: min(calc((100dvh - 164px) * 17 / 22), 100vw - 36px);
+      --ink: #0f172a;
+      --text: #334155;
+      --muted: #64748b;
+      --hairline: #e2e8f0;
+      --soft: #f1f5f9;
+      --bar-shadow: 0 1px 3px rgb(15 23 42 / .07), 0 2px 6px rgb(15 23 42 / .025);
+      --paper: min(calc((100dvh - 172px) * 17 / 22), 100vw - 36px);
       color: var(--ink);
-      background: #f1f5fa;
+      background: #f8fafc;
     }
     * { box-sizing: border-box }
     [hidden] { display: none !important }
@@ -28,16 +30,13 @@
       height: 100vh;
       height: 100dvh;
       display: grid;
-      grid-template-rows: 68px minmax(0, 1fr) 76px;
-      background: radial-gradient(ellipse at 50% 40%, #fff 0%, #f3f7fc 51%, #e9eff7 100%);
-      isolation: isolate;
+      grid-template-rows: 80px minmax(0, 1fr) 76px;
     }
     svg { display: block }
     .icon {
       width: 18px; height: 18px; fill: none; stroke: currentColor; flex: none;
       stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
     }
-    .scenery { position: fixed; inset: auto 0 0; width: 100%; height: 37vh; pointer-events: none; z-index: -1 }
     h1, h2, p { margin: 0 }
     a, button, input { color: inherit; font: inherit; font-variant-numeric: tabular-nums }
     a, button {
@@ -45,57 +44,59 @@
       border: 0; background: transparent; padding: 0; text-decoration: none; cursor: pointer;
       transition: background-color .16s, color .16s, box-shadow .16s, transform .16s;
     }
-    button:disabled { opacity: .4; cursor: default }
-    :focus-visible { outline: 3px solid #5083c3; outline-offset: 3px }
-    header {
-      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-      padding-inline: clamp(18px,3vw,56px); background: #ffffffed;
-      border-bottom: 1px solid var(--hairline); position: relative;
+    button:disabled { opacity: .45; cursor: default }
+    :focus-visible { outline: 2px solid var(--muted); outline-offset: 2px }
+    header, .pager {
+      display: flex; align-items: center; gap: 8px; width: fit-content;
+      background: #fff; border: 1px solid var(--hairline);
+      border-radius: 999px; box-shadow: var(--bar-shadow);
     }
-    .back { justify-self: start; padding: 10px 0; font-size: 13px; font-weight: 700 }
-    .back svg { transition: transform .18s }
+    header { margin: 0 auto; align-self: center; padding: 7px; max-width: calc(100% - 24px) }
+    .back, .tool, .pager button {
+      background: var(--soft); border: 1px solid var(--hairline); color: var(--text);
+      border-radius: 999px; height: 42px; padding: 0 18px;
+      font-size: 14px; font-weight: 700; white-space: nowrap;
+    }
+    .back svg { transition: translate .18s }
     .back:hover svg { translate: -3px 0 }
-    h1 { display: flex; align-items: center; gap: 10px; font-size: 17px; letter-spacing: -.035em; font-weight: 800 }
-    h1 .icon { width: 23px; height: 23px; color: var(--navy) }
-    .tools { justify-self: end; display: flex; align-items: center; gap: 10px }
-    .tool {
-      min-height: 37px; min-width: 37px; padding: 8px 14px; border-radius: 11px;
-      font-size: 12px; font-weight: 700; background: white; border: 1px solid var(--hairline);
+    h1 { padding-inline: 20px; font-size: 17px; letter-spacing: -.035em; font-weight: 800; text-align: center }
+    .tools { display: flex; align-items: center; gap: 8px }
+    .square { width: 42px; padding: 0 }
+    .back:hover, .tool:hover, .tool[aria-pressed=true], #previous:not(:disabled):hover, #next, #zoom {
+      background: var(--ink); border-color: var(--ink); color: white;
     }
-    .square { padding: 8px }
-    .tool:hover, .tool[aria-pressed=true] { background: #edf3fa; border-color: #c4d2e5 }
+    #next:not(:disabled):hover, #zoom:hover { background: var(--text); border-color: var(--text) }
     #browse, #close-menu { display: none }
-    #progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: #4875a9; transition: width .24s }
     main {
       display: grid; grid-template-columns: minmax(0,1fr) var(--paper) minmax(0,1fr);
       grid-template-rows: minmax(0, 1fr); gap: clamp(24px, 4.4vw, 92px); align-items: center; min-height: 0;
     }
     #contents {
-      width: min(245px, calc(100% - 24px)); justify-self: end;
-      font-size: 13px; line-height: 1.4; max-height: 100%; overflow: auto; scrollbar-width: thin;
+      width: min(252px, calc(100% - 24px)); justify-self: end;
+      font-size: 13.5px; line-height: 1.4; max-height: 100%; overflow: auto; scrollbar-width: thin;
     }
-    .contents-title { display: flex; align-items: center; gap: 10px; margin: 0 12px 18px }
-    h2 { font-size: 18px; font-weight: 800; letter-spacing: -.04em }
+    .contents-title { display: flex; align-items: center; gap: 10px; margin: 0 14px 18px }
+    h2 { font-size: 20px; font-weight: 700; letter-spacing: -.035em }
     .period {
-      display: flex; align-items: center; gap: 12px; margin: 20px 12px 9px;
+      display: flex; align-items: center; gap: 12px; margin: 20px 14px 9px;
       font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .09em;
     }
-    .period::after { content: ''; flex: 1; height: 1px; background: #cdd8e5 }
+    .period::after { content: ''; flex: 1; height: 1px; background: var(--hairline) }
     .chapter {
-      width: 100%; justify-content: flex-start; text-align: left; padding: 0 12px;
-      height: clamp(33px, 4.8vh, 44px); border-radius: 10px; gap: 11px;
-      font-weight: 600; color: #354c68;
+      width: 100%; justify-content: flex-start; text-align: left; padding: 0 14px;
+      height: clamp(33px, 4.8vh, 44px); border-radius: 999px; gap: 11px;
+      font-weight: 600; color: var(--text);
     }
-    .chapter .icon { color: #607a97; width: 17px; height: 17px }
-    .start { margin-left: auto; font-size: 11px; color: #637997 }
-    .chapter:hover { background: #dfe9f4 }
-    .chapter[aria-current] { background: var(--navy); color: #fff; font-weight: 700 }
-    .chapter[aria-current] .icon, .chapter[aria-current] .start { color: #d1e4ff }
+    .chapter .icon { color: var(--muted); width: 17px; height: 17px }
+    .start { margin-left: auto; font-size: 11px; color: var(--muted) }
+    .chapter:hover { background: var(--hairline) }
+    .chapter[aria-current] { background: var(--ink); color: #fff; font-weight: 700 }
+    .chapter[aria-current] .icon, .chapter[aria-current] .start { color: var(--hairline) }
     #stage { grid-column: 2; width: 100%; min-height: 0; position: relative }
     #page {
       display: block; width: 100%; height: auto; aspect-ratio: 17 / 22; background: #fff;
-      border-radius: 3px; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none;
-      box-shadow: 0 1px 3px #16376412, 0 12px 34px -10px #284e792b, 0 0 0 1px #15355e0a;
+      border-radius: 8px; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none;
+      box-shadow: 0 0 0 1px var(--hairline), 0 6px 24px -8px rgb(15 23 42 / .12);
     }
     .thumb img { -webkit-touch-callout: none }
     #error { position: absolute; inset: 0; background: #fff; display: grid; align-content: center; justify-items: center; gap: 16px }
@@ -103,36 +104,41 @@
     #thumbs { display: grid; gap: clamp(9px,1.7vh,17px) }
     .thumb { flex-direction: column; gap: 5px; color: var(--muted); font-size: 11px; line-height: 1.3 }
     .thumb img {
-      width: clamp(48px, calc((100dvh - 376px) * 17 / 88), 96px); display: block; aspect-ratio: 17/22; border-radius: 2px;
-      box-shadow: 0 2px 6px #203d5d14, 0 0 0 1px #ced9e8;
+      width: clamp(48px, calc((100dvh - 376px) * 17 / 88), 96px); display: block; aspect-ratio: 17/22; border-radius: 4px;
+      box-shadow: 0 2px 6px rgb(15 23 42 / .06), 0 0 0 1px var(--hairline);
       transition: box-shadow .2s, transform .2s; -webkit-user-drag: none; user-select: none;
     }
-    .thumb:hover img { transform: translateY(-2px); box-shadow: 0 4px 10px #18325425, 0 0 0 1px #7497c3 }
-    .thumb[aria-current] { color: var(--navy); font-weight: 800 }
-    .thumb[aria-current] img { outline: 2px solid #315f99; outline-offset: 3px }
-    .step { padding: 6px; min-width: 42px; border-radius: 9px; color: var(--muted) }
-    .step:not(:disabled):hover { background: #dce7f5; color: var(--ink) }
+    .thumb:hover img { transform: translateY(-2px); box-shadow: 0 4px 10px rgb(15 23 42 / .1), 0 0 0 1px var(--muted) }
+    .thumb[aria-current] { color: var(--ink); font-weight: 800 }
+    .thumb[aria-current] img { outline: 2px solid var(--ink); outline-offset: 3px }
+    .step { padding: 6px; min-width: 42px; border-radius: 999px; color: var(--muted) }
+    .step:not(:disabled):hover { background: var(--hairline); color: var(--ink) }
     footer { display: flex; justify-content: center; align-items: center; padding: 0 12px 6px }
-    .pager {
-      display: flex; gap: 14px; align-items: center; background: white; border-radius: 40px; padding: 5px;
-      border: 1px solid #dce4ee; box-shadow: 0 4px 18px #23456910, 0 1px 3px #152e5010;
+    .pager { padding: 6px; gap: 18px }
+    .pager button { min-width: 110px; height: 40px; font-size: 13px; padding: 0 14px }
+    #jump {
+      display: flex; align-items: center; gap: 8px; position: relative; padding-bottom: 5px;
+      font-size: 13px; color: var(--text); font-variant-numeric: tabular-nums;
     }
-    .pager button { min-width: 103px; height: 38px; border-radius: 30px; font-size: 13px; font-weight: 700 }
-    #previous:not(:disabled):hover { background: #edf3fb }
-    #next { background: var(--navy); color: white }
-    #next:not(:disabled):hover { background: #244e89 }
-    #jump { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums }
-    #number { width: 34px; height: 29px; text-align: center; padding: 0; font-weight: 700; background: #f1f5fa; border: 1px solid #dbe4ef; border-radius: 7px; color: var(--ink) }
-    #jump span { color: #91a3b8 }
+    #number {
+      width: 31px; height: 26px; padding: 0; border: 0; border-radius: 7px;
+      font-weight: 800; color: var(--ink); text-align: center; background: transparent;
+    }
+    #number:hover, #number:focus { background: var(--soft) }
+    #jump span { color: #94a3b8 }
+    #jump::after, #progress {
+      content: ''; position: absolute; left: 0; bottom: 0; height: 2px; border-radius: 2px;
+    }
+    #jump::after { width: 100%; background: var(--hairline) }
+    #progress { z-index: 1; background: var(--ink); transition: width .24s }
     #veil { display: none }
     .sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
-    body.focus #contents, body.focus #previews, body.zoomed #contents:not(.open), body.zoomed #previews,
-    body.focus .scenery, body.zoomed .scenery { display: none }
+    body.focus #contents, body.focus #previews, body.zoomed #contents:not(.open), body.zoomed #previews { display: none }
     body.zoomed main { display: block; overflow: auto; overscroll-behavior: contain }
     body.zoomed #stage { width: max(clamp(620px, 96vw, 1100px), calc(var(--paper) * 1.5)); margin: 14px auto }
     @media (min-width: 981px) and (min-height: 621px) {
-      :root { --paper: min(calc((100dvh - 164px) * 17 / 22), 45vw) }
-      body.focus { --paper: min(calc((100dvh - 164px) * 17 / 22), 94vw) }
+      :root { --paper: min(calc((100dvh - 172px) * 17 / 22), 45vw) }
+      body.focus { --paper: min(calc((100dvh - 172px) * 17 / 22), 94vw) }
     }
     @media (max-width: 1150px) {
       main { gap: 24px }
@@ -153,28 +159,28 @@
       #contents.open .contents-title { margin: 0 4px 12px 12px }
       #veil:not([hidden]) { display: block; position: fixed; z-index: 2; inset: 0; background: #213c5d42 }
       .tools { gap: 7px }
-      .tool { padding: 8px }
+      .tool { padding: 0; width: 42px }
       #zoom-label { display: none }
+      #retry { width: auto; padding: 0 16px }
     }
     @media (max-width: 640px), (max-height: 620px) {
       :root { --paper: min(calc((100dvh - 140px) * 17 / 22), 100vw - 20px) }
       body { grid-template-rows: 58px minmax(0,1fr) 66px }
-      header { padding-inline: 12px; grid-template-columns: auto 1fr auto; gap: 12px }
-      .back span, h1 .icon { display: none }
-      .back { padding: 8px 4px }
+      header { padding: 5px; gap: 7px; width: min(440px, 100% - 16px); max-width: none }
+      .back span { display: none }
+      .back, .tool { height: 36px; width: 36px; padding: 0; flex-shrink: 0 }
       #number { font-size: 16px }
-      h1 { font-size: clamp(12px, 3.9vw, 16px); line-height: 1.25 }
-      .pager { gap: 8px }
-      .pager button { min-width: 0; padding-inline: 13px; gap: 6px; font-size: 12px }
-      .scenery { height: 30vh; width: 175%; left: -32% }
-      .tool { min-width: 35px; min-height: 35px }
+      h1 { flex: 1; padding: 0; font-size: clamp(12px, 3.8vw, 16px); line-height: 1.25 }
+      .pager { gap: 10px; padding: 5px }
+      .pager button { min-width: 0; height: 38px; padding-inline: 12px; gap: 6px; font-size: 12px }
       body { overflow: hidden }
     }
     @media (max-height: 480px) {
-      body { grid-template-rows: 44px minmax(0,1fr) 54px }
-      :root { --paper: calc((100dvh - 108px) * 17 / 22) }
+      body { grid-template-rows: 48px minmax(0,1fr) 54px }
+      :root { --paper: calc((100dvh - 112px) * 17 / 22) }
       footer { padding-bottom: 0 }
-      .pager { padding: 2px }
+      header, .pager { padding: 3px }
+      .back, .tool { height: 32px; width: 32px }
       .pager button { height: 32px }
     }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
@@ -201,31 +207,14 @@
       <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     </defs>
   </svg>
-  <svg class="scenery" viewBox="0 0 1600 340" preserveAspectRatio="none" aria-hidden="true">
-    <defs>
-      <linearGradient id="mist" x2="0" y2="1">
-        <stop stop-color="#adbfda" stop-opacity=".19"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/>
-      </linearGradient>
-      <linearGradient id="hills" x2="0.1" y2="1">
-        <stop stop-color="#95b1d2" stop-opacity=".31"/><stop offset="1" stop-color="#c0d2e6" stop-opacity=".34"/>
-      </linearGradient>
-    </defs>
-    <path fill="url(#mist)" d="M0 80 56 101 104 83 151 108 198 97 222 105 238 104 298 141 372 155 460 194 591 176 902 251 1131 150 1205 104 1252 110 1342 60 1382 69 1435 36 1483 66 1502 66 1548 86 1600 60V340H0Z"/>
-    <path fill="url(#mist)" d="M0 50 30 66 78 59 112 77 138 77 202 121 253 129 307 159 331 155 361 173 384 169 461 209 532 212 810 312 1049 223 1145 206 1300 119 1335 117 1384 94 1434 109 1502 93 1560 113 1600 93V340H0Z"/>
-    <path fill="url(#hills)" d="M0 122 34 136 93 130 151 159 174 159 247 188 274 184 306 198 341 196 410 221 516 251 619 294 840 310 1038 266 1141 255 1246 193 1286 190 1345 163 1377 168 1436 146 1484 124 1510 132 1552 111 1600 122V340H0Z"/>
-    <path fill="#acc3dd" opacity=".31" d="M0 148 74 177 102 175 160 191 198 211 258 214 326 254 416 274 467 271 546 297 809 338 1013 307 1079 299 1141 268 1213 263 1306 238 1361 211 1412 207 1474 178 1552 174 1600 154V340H0Z"/>
-    <path fill="#96b2d0" opacity=".22" d="M0 203 81 207 129 226 184 231 211 240 265 244 378 286 480 303 547 340H0Zm1058 137 114-43 68-8 73-27 54-5 93-34 64-6 76-25v148Z"/>
-    <path fill="#839fbe" opacity=".19" d="M0 267 111 281 158 296 247 305 386 340H0Zm1244 73 97-29 96-14 86-30 77-15v88Z"/>
-  </svg>
   <header>
     <a class="back" href="../index.html#projects" aria-label="Back to portfolio"><svg class="icon" style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg><span>Portfolio</span></a>
-    <h1><svg class="icon" aria-hidden="true"><use href="#report"/></svg>ANTM Company Analysis</h1>
+    <h1>ANTM Company Analysis</h1>
     <div class="tools">
       <button class="tool square" id="browse" aria-controls="contents" aria-expanded="false" aria-label="Open contents"><svg class="icon" aria-hidden="true"><use href="#list"/></svg></button>
       <button class="tool" id="zoom" aria-pressed="false" aria-label="Enlarge report"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg><span id="zoom-label">Enlarge</span></button>
       <button class="tool square" id="focus" aria-pressed="false" aria-label="Focus mode" title="Focus mode"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
     </div>
-    <div id="progress" aria-hidden="true"></div>
   </header>
   <div id="veil" hidden></div>
   <main>
@@ -251,6 +240,7 @@
       <form id="jump">
         <input id="number" type="text" inputmode="numeric" maxlength="2" value="1" autocomplete="off" aria-label="Go to page">
         <span>/</span><output id="total">30</output>
+        <div id="progress" aria-hidden="true"></div>
       </form>
       <span class="sr" aria-live="polite" id="status"></span>
       <button id="next">Next<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
